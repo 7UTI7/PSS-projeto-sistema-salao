@@ -139,6 +139,16 @@ describe('CORS', () => {
 
     expect(response.headers['access-control-allow-origin']).toBe('http://localhost:8081');
   });
+
+  it('permite a origem do runtime web do Snack no preflight', async () => {
+    const response = await request(app)
+      .options('/api/auth/forgot-password')
+      .set('Origin', 'https://snack-runtime.eascdn.net')
+      .set('Access-Control-Request-Method', 'POST')
+      .expect(204);
+
+    expect(response.headers['access-control-allow-origin']).toBe('https://snack-runtime.eascdn.net');
+  });
 });
 
 describe('Confirmação de e-mail', () => {

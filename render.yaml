@@ -27,7 +27,7 @@ services:
       - key: DATA_ENCRYPTION_KEY
         sync: false
       - key: CORS_ORIGIN
-        value: https://snack.expo.dev
+        value: https://snack.expo.dev,https://snack-runtime.eascdn.net
       - key: API_PUBLIC_URL
         value: https://sistema-salao-api.onrender.com
       - key: FRONTEND_PUBLIC_URL
