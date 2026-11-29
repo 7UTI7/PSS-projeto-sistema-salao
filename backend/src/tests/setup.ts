@@ -12,6 +12,9 @@ process.env['CORS_ORIGIN'] = 'http://localhost:8081/';
 process.env['API_PUBLIC_URL'] = 'http://localhost:3999/';
 process.env['FRONTEND_PUBLIC_URL'] = 'http://localhost:8081/';
 process.env['LOG_LEVEL'] = 'silent';
+process.env['BOOTSTRAP_ADMIN_NAME'] = 'Test Admin';
+process.env['BOOTSTRAP_ADMIN_EMAIL'] = 'test-admin@example.com';
+process.env['BOOTSTRAP_ADMIN_PASSWORD'] = 'Test-Admin-Password-123!';
 for (const key of ['SMTP_HOST', 'SMTP_PORT', 'SMTP_USER', 'SMTP_PASSWORD', 'SMTP_FROM', 'OTEL_EXPORTER_OTLP_ENDPOINT', 'TRUST_PROXY']) {
   delete process.env[key];
 }

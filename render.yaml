@@ -1,0 +1,34 @@
+services:
+  - type: web
+    name: sistema-salao-api
+    runtime: node
+    rootDir: backend
+    plan: free
+    buildCommand: npm ci && npm run build
+    startCommand: npm start
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_VERSION
+        value: 22.15.0
+      - key: NODE_ENV
+        value: production
+      - key: HOST
+        value: 0.0.0.0
+      - key: LOG_LEVEL
+        value: info
+      - key: TRUST_PROXY
+        value: 1
+      - key: MONGO_URI
+        sync: false
+      - key: MONGO_DB_NAME
+        value: sistema_salao
+      - key: JWT_SECRET
+        generateValue: true
+      - key: DATA_ENCRYPTION_KEY
+        sync: false
+      - key: CORS_ORIGIN
+        value: https://snack.expo.dev
+      - key: API_PUBLIC_URL
+        value: https://sistema-salao-api.onrender.com
+      - key: FRONTEND_PUBLIC_URL
+        value: https://snack.expo.dev
