@@ -13,13 +13,28 @@ async function bootstrapAdmin(): Promise<void> {
   }
 
   await connectDatabase();
+  const passwordHash = await bcrypt.hash(password, BCRYPT_ROUNDS);
+  const existingUser = await User.findOne({ email: email.toLowerCase(), deletedAt: null });
+
+  if (existingUser) {
+    existingUser.name = name;
+    existingUser.passwordHash = passwordHash;
+    existingUser.role = 'admin';
+    existingUser.emailVerified = true;
+    existingUser.mustChangePassword = true;
+    existingUser.lastPasswordChange = new Date(0);
+    await existingUser.save();
+    process.stdout.write('Administrador de demonstração atualizado. Troque a senha no primeiro acesso.\n');
+    return;
+  }
+
   const existingAdmin = await User.exists({ role: 'admin', deletedAt: null });
   if (existingAdmin) throw new Error('Já existe um administrador ativo.');
 
   await User.create({
     name,
-    email,
-    passwordHash: await bcrypt.hash(password, BCRYPT_ROUNDS),
+    email: email.toLowerCase(),
+    passwordHash,
     role: 'admin',
     emailVerified: true,
     mustChangePassword: true,
